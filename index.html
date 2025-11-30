@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Task Planner</h1>
+      <p class="app-tagline">Plan, prioritize, and track your tasks in one place.</p>
+    </header>
+
+    <main class="app-main">
+      <section class="card card-form">
+        <h2>Create / Edit Task</h2>
+        <form id="task-form">
+          <div class="form-row">
+            <label for="task-title">Title</label>
+            <input id="task-title" name="title" type="text" placeholder="e.g. Prepare project report" required />
+          </div>
+
+          <div class="form-row">
+            <label for="task-description">Description</label>
+            <textarea id="task-description" name="description" rows="3" placeholder="Add any relevant details"></textarea>
+          </div>
+
+          <div class="form-row form-row-inline">
+            <div class="form-field">
+              <label for="task-due-date">Due date</label>
+              <input id="task-due-date" name="dueDate" type="date" />
+            </div>
+
+            <div class="form-field">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="task-status">Status</label>
+              <select id="task-status" name="status">
+                <option value="todo" selected>To Do</option>
+                <option value="in-progress">In Progress</option>
+                <option value="done">Done</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="task-submit-btn">Add task</button>
+            <button type="button" id="task-cancel-edit-btn" class="secondary" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card card-filters">
+        <h2>Filters &amp; Search</h2>
+        <div class="filters-grid">
+          <div class="form-row">
+            <label for="filter-status">Status</label>
+            <select id="filter-status">
+              <option value="all" selected>All</option>
+              <option value="todo">To Do</option>
+              <option value="in-progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="filter-priority">Priority</label>
+            <select id="filter-priority">
+              <option value="all" selected>All</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="search-text">Search</label>
+            <input id="search-text" type="search" placeholder="Search by title or description" />
+          </div>
+        </div>
+        <p id="task-summary" class="task-summary"></p>
+      </section>
+
+      <section class="card card-board">
+        <h2>Tasks</h2>
+        <div class="task-board" id="task-board">
+          <!-- Columns will be rendered here by app.js -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Data is stored locally in your browser (localStorage).</small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

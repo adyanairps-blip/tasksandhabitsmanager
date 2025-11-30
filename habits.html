@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Habit Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Habit Tracker</h1>
+      <p class="app-tagline">Build and maintain your daily habits.</p>
+      <nav class="app-nav">
+        <a href="index.html">Back to tasks</a>
+      </nav>
+    </header>
+
+    <main class="app-main">
+      <section class="card card-form">
+        <h2>Create / Edit Habit</h2>
+        <form id="habit-form">
+          <div class="form-row">
+            <label for="habit-title">Habit name</label>
+            <input
+              id="habit-title"
+              name="title"
+              type="text"
+              placeholder="e.g. Sleep early"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <label for="habit-description">Description</label>
+            <textarea
+              id="habit-description"
+              name="description"
+              rows="2"
+              placeholder="Add a short note about why this matters"
+            ></textarea>
+          </div>
+
+          <div class="form-row form-row-inline">
+            <div class="form-field">
+              <label for="habit-time">Target time</label>
+              <input id="habit-time" name="time" type="time" required />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="habit-submit-btn">Add habit</button>
+            <button
+              type="button"
+              id="habit-cancel-edit-btn"
+              class="secondary"
+              hidden
+            >
+              Cancel edit
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card card-board">
+        <h2>Habits</h2>
+        <p id="habit-summary" class="task-summary"></p>
+        <div id="habit-list" class="habit-list"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Habits and progress are stored locally in your browser.</small>
+    </footer>
+
+    <script src="habits.js"></script>
+  </body>
+</html>
